@@ -61,6 +61,15 @@ src/
    ```
    Then open `dist/index.html` in your browser.
 
+## GitHub Pages Deployment
+
+This project is configured to auto-deploy to GitHub Pages on every push to `master`.
+
+1. In GitHub, open **Settings > Pages**
+2. Set **Source** to **GitHub Actions**
+3. Push to `master` (or re-run the workflow in the **Actions** tab)
+4. Open: `https://jeffreyychiu.github.io/Londo/`
+
 ## Features
 
 ### User Features
