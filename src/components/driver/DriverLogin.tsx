@@ -12,17 +12,16 @@ const UserLogin: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
-  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && password.length >= 6;
-  const isPhoneValid = phone.length === 10;
-  const isFormValid = method === 'email' ? isEmailValid : isPhoneValid;
+  const isEmailValid = true;
+  const isPhoneValid = true;
+  const isFormValid = true;
 
   const handleContinue = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isFormValid) return;
     setIsLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise(resolve => setTimeout(resolve, 400));
     setIsLoading(false);
-    navigate('/user/home');
+    navigate('/driver/dashboard');
   };
 
   return (
@@ -152,14 +151,14 @@ const UserLogin: React.FC = () => {
             )}
 
             <button
-              disabled={!isFormValid || isLoading}
+              disabled={isLoading}
               className={`w-full py-5 rounded-2xl font-bold text-[11px] uppercase tracking-[0.3em] transition-all duration-500 mt-4
-                ${isFormValid 
-                  ? 'bg-white text-black hover:bg-slate-100 active:scale-95 shadow-xl' 
-                  : 'bg-white/5 text-slate-700 cursor-not-allowed'
+                ${isLoading
+                  ? 'bg-white/10 text-slate-300 cursor-wait'
+                  : 'bg-white text-black hover:bg-slate-100 active:scale-95 shadow-xl'
                 }`}
             >
-              {isLoading ? 'Logging in...' : 'Continue'}
+              {isLoading ? 'Entering demo...' : 'Continue'}
             </button>
           </form>
 
